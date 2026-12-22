@@ -5,23 +5,23 @@ using namespace geode::prelude;
 
 class $modify(MyMenuLayer, MenuLayer) {
     bool init() {
-        if (!MenuLayer::init()) return false;
+        if (!MenuLayer::init()) {
+            return false;
+        }
 
-        auto ruta = Mod::get()->getConfigDir() / "custom_menu.png";
-        if (std::filesystem::exists(ruta)) {
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+
+        auto sprite = CCSprite::create("custom_menu.png");
+        if (sprite) {
+            sprite->setPosition({winSize.width / 2, winSize.height / 2});
+            auto s = sprite->getContentSize();
+            sprite->setScaleX(winSize.width / s.width);
+            sprite->setScaleY(winSize.height / s.height);
+            sprite->setZOrder(-10);
+            this->addChild(sprite);
+
             if (auto bg = this->getChildByID("background")) {
                 bg->setVisible(false);
-            }
-
-            auto sprite = CCSprite::create(ruta.string().c_str());
-            if (sprite) {
-                auto tamano = CCDirector::sharedDirector()->getWinSize();
-                sprite->setPosition({tamano.width / 2, tamano.height / 2});
-                auto sprSize = sprite->getContentSize();
-                sprite->setScaleX(tamano.width / sprSize.width);
-                sprite->setScaleY(tamano.height / sprSize.height);
-                sprite->setZOrder(-10);
-                this->addChild(sprite);
             }
         }
 
