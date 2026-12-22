@@ -46,15 +46,6 @@ class $modify(MyMenuLayer, MenuLayer) {
             if (auto bg = this->getChildByID("background")) {
                 bg->setVisible(false);
             }
-            for (auto child : this->getChildren()) {
-                if (child != sprite) {
-                    if (auto sp = typeinfo_cast<CCSprite*>(child)) {
-                        if (sp->getContentSize().width > 300) {
-                            sp->setVisible(false);
-                        }
-                    }
-                }
-            }
         }
 
         return true;
