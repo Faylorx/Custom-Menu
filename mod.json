@@ -1,9 +1,21 @@
 {
-  "geode": "6.1.0",
-  "gd": "2.2091",
+  "geode": "4.0.0",
+  "gd": {
+    "windows": "2.2074",
+    "android": "2.2074",
+    "mac": "2.2074",
+    "ios": "2.2074"
+  },
   "id": "faylorx.custom-menu",
-  "name": "Custom Menu",
+  "name": "CustomMenu",
   "version": "v1.0.0",
   "developer": "Faylorx",
-  "description": "Pon tu foto de fondo en el menu de GD! / Put your photo on the GD menu!"
+  "description": "Menu personalizado con mi foto",
+  "repository": "https://github.com/Faylorx/Menú-personalizado",
+  "dependencies": {
+    "geode.node-ids": {
+      "version": ">=v1.0.0",
+      "importance": "required"
+    }
+  }
 }
