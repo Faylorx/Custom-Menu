@@ -12,10 +12,14 @@ class $modify(MyMenuLayer, MenuLayer) {
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         CCSprite* sprite = nullptr;
 
-        auto customPath = Mod::get()->getSettingValue<std::filesystem::path>("custom-image");
-        if (!customPath.empty() && std::filesystem::exists(customPath)) {
-            sprite = CCSprite::create(customPath.string().c_str());
-        } else {
+        auto customPathStr = Mod::get()->getSettingValue<std::string>("custom-image");
+        if (!customPathStr.empty()) {
+            std::filesystem::path customPath = customPathStr;
+            if (std::filesystem::exists(customPath)) {
+                sprite = CCSprite::create(customPath.string().c_str());
+            }
+        }
+        if (!sprite) {
             sprite = CCSprite::create("logo.png"_spr);
         }
 
