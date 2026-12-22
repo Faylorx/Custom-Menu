@@ -17,5 +17,12 @@
       "version": ">=v1.0.0",
       "importance": "required"
     }
+  },
+  "settings": {
+    "custom-image": {
+      "type": "file",
+      "default": "",
+      "description": "Elige tu foto de fondo"
+    }
   }
 }
