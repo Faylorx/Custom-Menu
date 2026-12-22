@@ -11,7 +11,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 
         auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-        auto sprite = CCSprite::create("custom_menu.png");
+        auto sprite = CCSprite::create("logo.png"_spr);
         if (sprite) {
             sprite->setPosition({winSize.width / 2, winSize.height / 2});
             auto s = sprite->getContentSize();
