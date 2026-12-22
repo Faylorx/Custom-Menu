@@ -39,3 +39,6 @@ class $modify(MyMenuLayer, MenuLayer) {
         return true;
     }
 };
+if (!Mod::get()->getSettingValue<bool>("enabled")) {
+    return true;
+}
