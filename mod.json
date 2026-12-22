@@ -26,3 +26,14 @@
     }
   }
 }
+"settings": {
+    "enabled": {
+        "name": "Fondo activado",
+        "description": "Prende o apaga tu foto de fondo",
+        "type": "bool",
+        "default": true
+    },
+    "custom-image": {
+        ...
+    }
+}
