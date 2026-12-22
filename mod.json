@@ -1,39 +1,32 @@
 {
-  "geode": "6.1.0",
-  "gd": {
-    "win": "2.2091",
-    "android": "2.2091",
-    "mac": "2.2091",
-    "ios": "2.2091"
-  },
-  "id": "faylorx.custom-menu",
-  "name": "CustomMenu",
-  "version": "v1.0.0",
-  "developer": "Faylorx",
-  "description": "Menu personalizado con mi foto",
-  "repository": "https://github.com/Faylorx/Menú-personalizado",
-  "dependencies": {
-    "geode.node-ids": {
-      "version": ">=v1.0.0",
-      "importance": "required"
-    }
-  },
-  "settings": {
-    "custom-image": {
-      "type": "file",
-      "default": "",
-      "description": "Elige tu foto de fondo"
-    }
-  }
-}
-"settings": {
-    "enabled": {
-        "name": "Fondo activado",
-        "description": "Prende o apaga tu foto de fondo",
-        "type": "bool",
-        "default": true
+    "geode": "6.1.0",
+    "gd": {
+        "android": "2.2091"
     },
-    "custom-image": {
-        ...
+    "id": "erick.custommenu",
+    "name": "CustomMenu",
+    "version": "v1.0.0",
+    "developer": "Erick",
+    "description": "Cambia el fondo del menu",
+    "dependencies": [
+        {
+            "id": "geode.node-ids",
+            "version": ">=1.25.1",
+            "importance": "required"
+        }
+    ],
+    "settings": {
+        "enabled": {
+            "name": "Fondo activado",
+            "description": "Prende o apaga tu foto de fondo",
+            "type": "bool",
+            "default": true
+        },
+        "custom-image": {
+            "name": "Elige tu foto de fondo",
+            "description": "Elige una imagen de tu telefono",
+            "type": "file",
+            "default": ""
+        }
     }
 }
