@@ -9,6 +9,10 @@ class $modify(MyMenuLayer, MenuLayer) {
             return false;
         }
 
+        if (!Mod::get()->getSettingValue<bool>("enabled")) {
+            return true;
+        }
+
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         CCSprite* sprite = nullptr;
 
@@ -22,23 +26,37 @@ class $modify(MyMenuLayer, MenuLayer) {
         if (!sprite) {
             sprite = CCSprite::create("logo.png"_spr);
         }
+        if (!sprite) {
+            sprite = CCSprite::create("logo.jpg"_spr);
+        }
+        if (!sprite) {
+            sprite = CCSprite::create("logo.jpeg"_spr);
+        }
 
         if (sprite) {
             sprite->setPosition({winSize.width / 2, winSize.height / 2});
             auto s = sprite->getContentSize();
-            sprite->setScaleX(winSize.width / s.width);
-            sprite->setScaleY(winSize.height / s.height);
-            sprite->setZOrder(-10);
+            if (s.width > 0 && s.height > 0) {
+                sprite->setScaleX(winSize.width / s.width);
+                sprite->setScaleY(winSize.height / s.height);
+            }
+            sprite->setZOrder(100);
             this->addChild(sprite);
 
             if (auto bg = this->getChildByID("background")) {
                 bg->setVisible(false);
+            }
+            for (auto child : this->getChildren()) {
+                if (child != sprite) {
+                    if (auto sp = typeinfo_cast<CCSprite*>(child)) {
+                        if (sp->getContentSize().width > 300) {
+                            sp->setVisible(false);
+                        }
+                    }
+                }
             }
         }
 
         return true;
     }
 };
-if (!Mod::get()->getSettingValue<bool>("enabled")) {
-    return true;
-}
