@@ -8,23 +8,6 @@ class $modify(MyMenuLayer, MenuLayer) {
         if (!MenuLayer::init()) {
             return false;
         }
-
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
-
-        auto sprite = CCSprite::create("logo.png"_spr);
-        if (sprite) {
-            sprite->setPosition({winSize.width / 2, winSize.height / 2});
-            auto s = sprite->getContentSize();
-            sprite->setScaleX(winSize.width / s.width);
-            sprite->setScaleY(winSize.height / s.height);
-            sprite->setZOrder(-10);
-            this->addChild(sprite);
-
-            if (auto bg = this->getChildByID("background")) {
-                bg->setVisible(false);
-            }
-        }
-
         return true;
     }
 };
