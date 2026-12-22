@@ -1,13 +1,17 @@
 {
     "geode": "6.1.0",
     "gd": {
-        "android": "2.2091"
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
     },
-    "id": "erick.custommenu",
-    "name": "CustomMenu",
+    "id": "faylorx.custommenu",
+    "name": "Custom-Menu",
     "version": "v1.0.0",
-    "developer": "Erick",
-    "description": "Cambia el fondo del menu",
+    "developer": "Faylorx",
+    "description": "Cambia el fondo del menu de geometry dash con tus propias fotos / Cambia el fondo de menu de geometry dash con tus propias fotos",
+    "tags": ["interface", "customization", "menu", "background"],
     "dependencies": [
         {
             "id": "geode.node-ids",
