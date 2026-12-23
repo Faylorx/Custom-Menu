@@ -11,7 +11,7 @@ class $modify(MyMenuLayer, MenuLayer) {
         bool enabled = mod->getSettingValue<bool>("enabled");
         std::string imagePath = mod->getSettingValue<std::string>("custom-image");
 
-        if (enabled && !imagePath.empty() && std::filesystem::exists(imagePath)) {
+        if (enabled && !imagePath.empty()) {
             auto winSize = CCDirector::sharedDirector()->getWinSize();
 
             auto myBg = CCSprite::create(imagePath.c_str());
@@ -22,12 +22,18 @@ class $modify(MyMenuLayer, MenuLayer) {
                     winSize.height / myBg->getContentSize().height
                 );
                 myBg->setScale(scale);
-                // Atras de todo, bro. Botones enfrente, bro
-                myBg->setZOrder(-1);
+                // Enfrente del morado, bro. Atras de los botones, bro.
+                myBg->setZOrder(1);
                 this->addChild(myBg);
 
-                if (auto oldBg = this->getChildByID("background")) {
-                    oldBg->setVisible(false);
+                // Apagamos el fondo morado, bro. El que sea, bro.
+                for (auto child : this->getChildren()) {
+                    if (auto spr = typeinfo_cast<CCSprite*>(child)) {
+                        auto size = spr->getContentSize();
+                        if (size.width > 500 && size.height > 300) {
+                            spr->setVisible(false);
+                        }
+                    }
                 }
             }
         }
