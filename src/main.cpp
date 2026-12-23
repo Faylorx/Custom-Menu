@@ -9,9 +9,9 @@ class $modify(MyMenuLayer, MenuLayer) {
 
         auto mod = Mod::get();
         bool enabled = mod->getSettingValue<bool>("enabled");
-        auto imagePath = mod->getSettingValue<std::filesystem::path>("custom-image");
+        std::string imagePath = mod->getSettingValue<std::string>("custom-image");
 
-        log::info("MOD FONDO: enabled = {}, path = {}", enabled, imagePath.string());
+        log::info("MOD FONDO: enabled = {}, path = {}", enabled, imagePath);
 
         if (enabled && !imagePath.empty()) {
             auto winSize = CCDirector::sharedDirector()->getWinSize();
@@ -22,7 +22,7 @@ class $modify(MyMenuLayer, MenuLayer) {
             test->setZOrder(2);
             this->addChild(test);
 
-            auto myBg = CCSprite::create(imagePath.string().c_str());
+            auto myBg = CCSprite::create(imagePath.c_str());
             if (myBg) {
                 log::info("MOD FONDO: SI cargo la imagen, bro");
                 myBg->setPosition(winSize / 2);
