@@ -22,13 +22,13 @@ class $modify(MyMenuLayer, MenuLayer) {
                     winSize.height / myBg->getContentSize().height
                 );
                 myBg->setScale(scale);
-                // Enfrente del morado, bro. Atras de los botones, bro.
                 myBg->setZOrder(1);
                 this->addChild(myBg);
 
-                // Apagamos el fondo morado, bro. El que sea, bro.
-                for (auto child : this->getChildren()) {
-                    if (auto spr = typeinfo_cast<CCSprite*>(child)) {
+                // Apagamos el fondo morado, bro
+                CCObject* obj;
+                CCARRAY_FOREACH(this->getChildren(), obj) {
+                    if (auto spr = typeinfo_cast<CCSprite*>(obj)) {
                         auto size = spr->getContentSize();
                         if (size.width > 500 && size.height > 300) {
                             spr->setVisible(false);
