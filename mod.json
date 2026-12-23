@@ -1,24 +1,23 @@
 {
     "geode": "6.1.0",
     "gd": {
-        "win": "2.2091",
+        "win": "2.2081",
         "android": "2.2091",
-        "mac": "2.2091",
+        "mac": "2.2081",
         "ios": "2.2091"
     },
     "id": "faylorx.custommenu",
     "name": "Custom-Menu",
     "version": "v1.0.0",
     "developer": "Faylorx",
-    "description": "Cambia el fondo del menu de geometry dash con tus propias fotos / Cambia el fondo de menu de geometry dash con tus propias fotos",
+    "description": "Haz tu menu unico. Cambia el fondo de Geometry Dash con tus fotos favoritas, facil y rapido.",
     "tags": ["interface", "customization", "menu", "background"],
-    "dependencies": [
-        {
-            "id": "geode.node-ids",
+    "dependencies": {
+        "geode.node-ids": {
             "version": ">=1.25.1",
             "importance": "required"
         }
-    ],
+    },
     "settings": {
         "enabled": {
             "name": "Fondo activado",
