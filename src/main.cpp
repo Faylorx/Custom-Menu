@@ -5,46 +5,33 @@ using namespace geode::prelude;
 
 class $modify(MyMenuLayer, MenuLayer) {
     bool init() {
-        if (!MenuLayer::init()) {
-            return false;
-        }
+        if (!MenuLayer::init()) return false;
 
-        if (!Mod::get()->getSettingValue<bool>("enabled")) {
-            return true;
-        }
+        auto mod = Mod::get();
+        bool enabled = mod->getSettingValue<bool>("enabled");
+        auto imagePath = mod->getSettingValue<std::filesystem::path>("custom-image");
 
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
-        CCSprite* sprite = nullptr;
+        if (enabled && !imagePath.empty() && std::filesystem::exists(imagePath)) {
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-        auto customPathStr = Mod::get()->getSettingValue<std::string>("custom-image");
-        if (!customPathStr.empty()) {
-            std::filesystem::path customPath = customPathStr;
-            if (std::filesystem::exists(customPath)) {
-                sprite = CCSprite::create(customPath.string().c_str());
-            }
-        }
-        if (!sprite) {
-            sprite = CCSprite::create("logo.png"_spr);
-        }
-        if (!sprite) {
-            sprite = CCSprite::create("logo.jpg"_spr);
-        }
-        if (!sprite) {
-            sprite = CCSprite::create("logo.jpeg"_spr);
-        }
+            auto myBg = CCSprite::create(imagePath.string().c_str());
+            if (myBg) {
+                // Lo ponemos al centro, bro
+                myBg->setPosition(winSize / 2);
+                // Que cubra solo el fondo, bro, sin estirarse feo
+                float scale = std::max(
+                    winSize.width / myBg->getContentSize().width,
+                    winSize.height / myBg->getContentSize().height
+                );
+                myBg->setScale(scale);
+                // Atras de todo, bro. Los botones quedan enfrente, bro
+                myBg->setZOrder(-1);
+                this->addChild(myBg);
 
-        if (sprite) {
-            sprite->setPosition({winSize.width / 2, winSize.height / 2});
-            auto s = sprite->getContentSize();
-            if (s.width > 0 && s.height > 0) {
-                sprite->setScaleX(winSize.width / s.width);
-                sprite->setScaleY(winSize.height / s.height);
-            }
-            sprite->setZOrder(100);
-            this->addChild(sprite);
-
-            if (auto bg = this->getChildByID("background")) {
-                bg->setVisible(false);
+                // Tapamos el fondo morado original, bro
+                if (auto oldBg = this->getChildByID("background")) {
+                    oldBg->setVisible(false);
+                }
             }
         }
 
